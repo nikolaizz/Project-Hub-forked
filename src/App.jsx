@@ -1,7 +1,7 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
-import { asyncAddProject, asyncDeleteProject, asyncEditProject, asyncGetProjects } from './states/projects/action.js';
+import { asyncEditProject } from './states/projects/action.js';
 import DashboardPage from './page/DashboardPage.jsx';
 import ProjectPage from './page/ProjectPage.jsx';
 import InputUpdatePage from './page/InputUpdatePage.jsx';
@@ -24,30 +24,6 @@ function App() {
   if (isPreload) {
     return null;
   }
-
-  const onDeleteProject = async (projectId) => {
-    // eslint-disable-next-line no-useless-catch
-    try {
-      await dispatch(asyncDeleteProject(projectId));
-    }
-    catch (error) {
-      throw error;
-    }
-  };
-
-  const onAddProject = async (project) => {
-    // eslint-disable-next-line no-useless-catch
-    try {
-      await dispatch(asyncAddProject(project));
-    }
-    catch (error) {
-      throw error;
-    }
-  };
-
-  const onSubmitEdit = (project) => {
-    dispatch(asyncEditProject(project));
-  };
 
   if (authUser === null) {
     return (
@@ -73,10 +49,7 @@ function App() {
             <Route path="/dashboard" element={<DashboardPage/>} />
             <Route path="/projects"
               element={
-                <ProjectPage
-                  onDeleteProject={onDeleteProject}
-                  onAddProject={onAddProject}
-                  onSubmitEdit={onSubmitEdit}/>
+                <ProjectPage />
               }/>
             <Route
               path="/updates"

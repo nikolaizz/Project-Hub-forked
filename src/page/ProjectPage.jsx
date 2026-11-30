@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import PropTypes from 'prop-types';
 import ProjectListComponent from '../components/ProjectPage/sub/ProjectListComponent.jsx';
 import ProjectTypeComponent from '../components/ProjectPage/sub/ProjectTypeComponent.jsx';
 import ProjectInfoComponent from '../components/ProjectPage/sub/ProjectInfoComponent.jsx';
@@ -10,9 +9,9 @@ import documentApi from '../util/documentApi.js';
 import { useDispatch, useSelector } from 'react-redux';
 import { formatLabel, getIdByName } from '../util/util.js';
 import projectApi from '../util/projectApi.js';
-import { asyncGetProjects } from '../states/projects/action.js';
+import {asyncGetProjects, receiveProjectActionCreator} from '../states/projects/action.js';
 
-function ProjectPage({ onDeleteProject, onAddProject, onSubmitEdit }) {
+function ProjectPage() {
   const [isEdit, setIsEdit] = useState(false);
   const [id, setId] = useState('');
   const [pageIndex, setPageIndex] = useState(0);
@@ -145,6 +144,37 @@ function ProjectPage({ onDeleteProject, onAddProject, onSubmitEdit }) {
     }
   };
 
+  const onAddProject = async (project) => {
+    try {
+      await projectApi.addProject(project);
+      if (project.newDocuments.length > 0) {
+        await projectApi.addDocument(newProject.id, project.newDocuments);
+      }
+      dispatch(asyncGetProjects(1, 10));
+
+      return true;
+    }
+    catch (error) {
+      alert(error.message);
+    }
+  };
+
+  const onSubmitEdit = async (editedProject) => {
+    try {
+      await projectApi.editProject(editedProject);
+      await projectApi.editStages(editedProject.id, editedProject.stages);
+      if (editedProject.newDocuments.length > 0) {
+        await projectApi.addDocument(editedProject.id, editedProject.newDocuments);
+      }
+      dispatch(asyncGetProjects(1, 10));
+
+      return true;
+    }
+    catch (error) {
+      alert(error.message);
+    }
+  };
+
   const onEditProject = async (projectId) => {
     try {
       const editedProject = await projectApi.getProjectDetail(projectId);
@@ -154,7 +184,6 @@ function ProjectPage({ onDeleteProject, onAddProject, onSubmitEdit }) {
       setProject(editedProject);
       setIsEdit(true);
       setPageIndex(2);
-      console.log(editedProject);
     }
     catch (error) {
       alert(error.message || 'Failed to load project detail.');
@@ -265,7 +294,6 @@ function ProjectPage({ onDeleteProject, onAddProject, onSubmitEdit }) {
               pagination={pagination}
               onPageChange={onPageChange}
               nextPage={nextPage}
-              onDeleteProject={onDeleteProject}
               onEditProject={onEditProject}
               onDownloadDocument={onDownloadDocument}/>
           )
@@ -318,10 +346,5 @@ function ProjectPage({ onDeleteProject, onAddProject, onSubmitEdit }) {
     </section>
   );
 }
-
-ProjectPage.propTypes = {
-  projects: PropTypes.array.isRequired,
-  onDeleteProject: PropTypes.func.isRequired
-};
 
 export default ProjectPage;

@@ -18,15 +18,6 @@ function projectsReducer(
       data: action.payload.data,
       pagination: action.payload.pagination,
     };
-
-  case ActionType.DELETE_PROJECT:
-    return {
-      ...projects,
-      data: projects.data.filter(
-        (project) => project.id !== action.payload.projectId
-      ),
-    };
-
   default:
     return projects;
   }

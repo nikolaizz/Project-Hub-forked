@@ -37,9 +37,6 @@ function ProjectInfoComponent({ pageIndex, type, projects, projectId, onBackPres
     targetGoLive, onTargetDateChange
   } = projectInfo;
 
-  const inputListFirst = [name, description, category, status, priority, ...(type !== 'New' ? [code] : [])];
-  const inputListSecond = [pm, bp, requestingUnit, owner, projectInfo, targetGoLive];
-
   useEffect(() => {
     dispatch(asyncGetPms());
     dispatch(asyncGetBps());
@@ -47,19 +44,33 @@ function ProjectInfoComponent({ pageIndex, type, projects, projectId, onBackPres
     dispatch(asyncGetEnums());
   }, [dispatch]);
 
-  const isCodeDuplicate = projects.some((project) => {
-    const sameCode =
-        String(project.kodeProject || '').trim().toLowerCase() ===
-        String(code || '').trim().toLowerCase();
+  const isCodeDuplicate = type !== 'New' && !isEdit && projects.some((project) =>
+    String(project.code ?? '').trim().toLowerCase() === String(code ?? '').trim().toLowerCase()
+  );
+
+  const isNameDuplicate = projects.some((project) => {
+    const sameName =
+        String(project.nama).trim().toLowerCase() ===
+        String(name ?? '').trim().toLowerCase();
 
     const isDifferentProject =
         String(project.id) !== String(projectId);
 
-    return sameCode && (!isEdit || isDifferentProject);
+    const isNameNotEmpty =
+        String(name ?? '').trim() !== '';
+
+    return sameName && isNameNotEmpty && (!isEdit || isDifferentProject);
   });
 
-  const isNameDuplicate =
-      projects.some((project) => String(project.nama).trim().toLowerCase() === String(name ?? '').trim().toLowerCase());
+  const inputListFirst = [
+    isNameDuplicate ? '' : name,
+    description,
+    category,
+    status,
+    priority,
+    ...(type !== 'New' && !isEdit ? [code] : [])
+  ];
+  const inputListSecond = [pm, bp, requestingUnit, owner, projectInfo, targetGoLive];
 
   return (
     <div className="project-input-layout__first">
@@ -94,8 +105,10 @@ function ProjectInfoComponent({ pageIndex, type, projects, projectId, onBackPres
                     placeholder="Nama Project"
                     value={name}
                     onChange={onNameChange}/>
-                  {(isNameDuplicate && !isEdit) && (
-                    <p className="input-error">Nama project sudah digunakan.</p>
+                  {isNameDuplicate && (
+                    <p className="input-error">
+                        Nama project sudah digunakan.
+                    </p>
                   )}
                 </div>
                 <div className="project-info__input-wide">

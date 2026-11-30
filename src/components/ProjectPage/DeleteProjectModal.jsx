@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import {formatLabel} from "../../util/util.js";
+import { formatLabel } from '../../util/util.js';
 
 function DeleteProjectModal({ project, onClose, onConfirm }) {
   const [isDeleting, setIsDeleting] = useState(false);

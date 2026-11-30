@@ -5,8 +5,9 @@ import ProjectListTable from '../ProjectListTable.jsx';
 import { useSelector, useDispatch } from 'react-redux';
 import FilterComponent from '../../FilterComponent.jsx';
 import { asyncFilterProject, asyncGetProjects } from '../../../states/projects/action.js';
+import projectApi from '../../../util/projectApi.js';
 
-function ProjectListComponent({ projects, pagination, onPageChange, nextPage, onDeleteProject, onEditProject, onDownloadDocument }) {
+function ProjectListComponent({ projects, pagination, onPageChange, nextPage, onEditProject, onDownloadDocument }) {
   const authUser = useSelector((states) => states.authUser);
   const dispatch = useDispatch();
   const [filterIndex, setFilterIndex] = useState(0);
@@ -37,6 +38,37 @@ function ProjectListComponent({ projects, pagination, onPageChange, nextPage, on
         status: selectedFilter.status
       }
     }));
+  };
+
+  const onDeleteProject = async (projectId) => {
+    try {
+      await projectApi.deleteProject(projectId);
+
+      const currentPage = pagination.page || 1;
+      const limit = pagination.limit || 10;
+
+      const nextPageNumber =
+          pagination.total - 1 <= (currentPage - 1) * limit
+            ? Math.max(1, currentPage - 1)
+            : currentPage;
+
+      const selectedFilter = filters[filterIndex];
+
+      if (filterIndex === 0) {
+        await dispatch(asyncGetProjects(nextPageNumber, limit));
+      }
+      else {
+        await dispatch(asyncFilterProject({
+          page: nextPageNumber,
+          appliedFilter: {
+            status: selectedFilter.status
+          }
+        }));
+      }
+    }
+    catch (error) {
+      alert(error.message);
+    }
   };
 
   return (
@@ -76,7 +108,6 @@ ProjectListComponent.propTypes = {
   pagination: PropTypes.object.isRequired,
   onPageChange: PropTypes.func.isRequired,
   nextPage: PropTypes.func.isRequired,
-  onDeleteProject: PropTypes.func.isRequired,
   onEditProject: PropTypes.func.isRequired,
   onDownloadDocument: PropTypes.func
 };
