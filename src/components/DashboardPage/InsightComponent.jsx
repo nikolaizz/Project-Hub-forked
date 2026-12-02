@@ -58,10 +58,12 @@ function InsightComponent({ insight, isLoading, onGenerate }) {
           </div>
           <div className="insight__latest-condition">
             <p>OVERALL CONDITION</p>
-            <h3>Portofolio membutuhkan perhatian</h3>
-            <span>{insight?.condition}</span>
-            <h3>Pola Kendala</h3>
-            <span>{insight?.blockerPattern}</span>
+            <h3>Review Lintas Project</h3>
+            <ul>
+              {(insight?.review || []).map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
+            </ul>
           </div>
         </div>
         <div className="insight__attention">

@@ -26,7 +26,8 @@
 }
 
 .dashboard-page__project-status {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 16px;
 }
 
@@ -137,10 +138,4 @@
     margin-top: 5px;
     border-radius: 50%;
     background: #1b5fd6;
-}
-
-@media (max-width: 900px) {
-    .dashboard-page__extra-section {
-        grid-template-columns: 1fr;
-    }
 }

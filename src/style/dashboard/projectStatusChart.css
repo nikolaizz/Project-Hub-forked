@@ -1,14 +1,16 @@
 .project-status-chart {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 16px;
-    padding: 24px;
+    padding: 16px;
     background: var(--surface-secondary);
     border: 1px solid var(--border);
     border-radius: 16px;
 }
 
 .project-status-chart__title {
+    align-self: flex-start;
     color: var(--text-primary);
     font-size: 24px;
     font-weight: bold;
@@ -16,15 +18,14 @@
 
 .project-status-chart__content {
     display: flex;
-    justify-content: start;
-    flex-direction: row;
-    gap: 8px;
+    justify-content: center;
+    width: 100%;
 }
 
 .project-status-chart__donut {
     position: relative;
-    width: 180px;
-    height: 180px;
+    width: 200px;
+    height: 200px;
     flex-shrink: 0;
 }
 
@@ -42,37 +43,43 @@
     color: var(--text-primary);
     font-size: 24px;
     font-weight: bold;
+    margin: 0;
 }
 
 .project-status-chart__center-title {
     color: var(--text-tertiary);
     font-size: 16px;
+    margin: 0;
 }
 
 .project-status-chart__legend {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    width: 100%;
     gap: 12px;
 }
 
 .project-status-chart__legend-item {
     display: flex;
     align-items: center;
-    gap: 6px;
-    white-space: nowrap;
+    gap: 8px;
+    width: 100%;
     color: var(--text-primary);
     font-size: 14px;
 }
 
 .project-status-chart__dot {
-    width: 12px;
-    height: 12px;
-    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    flex: 0 0 10px;
     border-radius: 50%;
-    margin-right: 2px;
+}
+
+.project-status-chart__name {
+    flex: 1;
 }
 
 .project-status-chart__legend-item strong {
+    margin-left: auto;
     font-size: 14px;
 }

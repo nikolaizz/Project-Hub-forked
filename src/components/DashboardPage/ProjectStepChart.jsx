@@ -3,87 +3,149 @@ import PropTypes from 'prop-types';
 import {
   Bar,
   BarChart,
-  CartesianGrid,
-  Legend,
+  CartesianGrid, Cell,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis
 } from 'recharts';
 
-const STAGE_CONFIG = [
+const PHASE_CONFIG = [
   {
-    stage: 'PRA_KOMITE',
-    name: 'Pra Komite'
+    phase: 'ARCHITECTURE_REVIEW_FORUM',
+    name: 'Architecture Review Forum',
+    color: '#1D4ED8'
   },
   {
-    stage: 'KOMITE_TI_B',
-    name: 'Komite TI B'
+    phase: 'DETAILING_REQUIREMENT_DESIGN',
+    name: 'Detailing Requirement Design',
+    color: '#4338CA'
   },
   {
-    stage: 'KOMITE_TI_A',
-    name: 'Komite TI A'
+    phase: 'DEVELOPMENT',
+    name: 'Development',
+    color: '#7E22CE'
+  },
+  {
+    phase: 'TESTING_CONTROL_BOARD',
+    name: 'Testing Control Board',
+    color: '#9D174D'
+  },
+  {
+    phase: 'TESTING',
+    name: 'Testing',
+    color: '#BE123C'
+  },
+  {
+    phase: 'SECURITY_TEST',
+    name: 'Security Test',
+    color: '#B91C1C'
+  },
+  {
+    phase: 'INFRASTRUCTURE_PREPARATION',
+    name: 'Infrastructure Preparation',
+    color: '#C2410C'
+  },
+  {
+    phase: 'DEPLOYMENT_PREPARATION',
+    name: 'Deployment Preparation',
+    color: '#A16207'
+  },
+  {
+    phase: 'RELEASE_CONTROL_BOARD',
+    name: 'Release Control Board',
+    color: '#0F766E'
+  },
+  {
+    phase: 'DEPLOYMENT',
+    name: 'Deployment',
+    color: '#047857'
+  },
+  {
+    phase: 'PRODUCTION_TRIAL_RUN',
+    name: 'Production Trial Run',
+    color: '#166534'
+  },
+  {
+    phase: 'LIVE_IMPLEMENTATION',
+    name: 'Live Implementation',
+    color: '#155E75'
+  },
+  {
+    phase: 'SELESAI',
+    name: 'Selesai',
+    color: '#15803D'
   }
 ];
 
 function ProjectStepChart({ stageCounts }) {
-  const chartData = STAGE_CONFIG.map((item) => ({
-    stage: item.name,
-    planned: stageCounts?.[item.stage]?.PLANNED ?? 0,
-    progress: stageCounts?.[item.stage]?.ON_PROGRESS ?? 0,
-    completed: stageCounts?.[item.stage]?.SELESAI ?? 0
+  const chartData = PHASE_CONFIG.map((item) => ({
+    phase: item.name,
+    count: stageCounts?.[item.phase] ?? 0,
+    color: item.color
   }));
+
+  const maxCount = Math.max(
+    1,
+    ...chartData.map((item) => item.count)
+  );
 
   return (
     <div className="project-stage-chart">
-      <p className="project-stage-chart__title">Tahapan Komite</p>
-
+      <p className="project-stage-chart__title">
+          Distribusi SDLC Delivery Phase
+      </p>
       <div className="project-stage-chart__content">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={chartData}>
-            <CartesianGrid vertical={false} stroke="#E8EDF5" />
-
-            <XAxis
-              dataKey="stage"
-              tickLine={false}
+          <BarChart
+            data={chartData}
+            layout="vertical"
+            margin={{
+              top: 16,
+              right: 16,
+              left: 16,
+              bottom: 16
+            }}
+            barCategoryGap={24}
+          >
+            <CartesianGrid
+              horizontal={false}
+              stroke="#E8EDF5"
             />
-
-            <YAxis
+            <XAxis
+              type="number"
               allowDecimals={false}
-              domain={[0, 'auto']}
+              domain={[0, maxCount]}
               axisLine={false}
               tickLine={false}
             />
-
-            <Tooltip />
-            <Legend
-              verticalAlign="middle"
-              align="right"
-              layout="vertical"
+            <YAxis
+              type="category"
+              dataKey="phase"
+              width={180}
+              axisLine={false}
+              tickLine={false}
+              tick={{ fontSize: 14 }}
             />
-
+            <Tooltip
+              formatter={(value) => [
+                value,
+                'Total Projects'
+              ]}
+            />
             <Bar
-              dataKey="planned"
-              name="Planned"
-              stackId="status"
-              fill="#D97706FF"
-              barSize={40}
-            />
-
-            <Bar
-              dataKey="progress"
-              name="On Progress"
-              stackId="status"
-              fill="#198754"
-            />
-
-            <Bar
-              dataKey="completed"
-              name="Completed"
-              stackId="status"
-              fill="#2563EB"
-              radius={[4, 4, 0, 0]}
-            />
+              dataKey="count"
+              name="Projects"
+              barSize={30}
+              radius={[0, 6, 6, 0]}
+            >
+              {chartData.map((item) => (
+                <Cell
+                  key={item.phase}
+                  fill={item.color}
+                />
+              ))}
+            </Bar>
           </BarChart>
         </ResponsiveContainer>
       </div>

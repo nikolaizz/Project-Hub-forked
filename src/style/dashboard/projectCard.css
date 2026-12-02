@@ -2,60 +2,83 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    padding: 24px;
-    gap: 24px;
+    justify-content: space-between;
+    padding: 16px;
+    gap: 16px;
     background: var(--surface-secondary);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 8px;
 }
 
 .project-card__header {
     display: flex;
-    align-items: center;
-    gap: 16px;
+    flex-direction: row;
+    gap: 8px;
 }
 
-.project-card__icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 36px;
-    height: 36px;
-    background: var(--warning-surface);
-    border-radius: 8px;
+.project-card__indicator {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+    border-radius: 50%;
+    margin-top: 4px;
 }
 
-.project-card__icon-on_progress {
-    background: var(--success-surface);
+.project-card__indicator-architecture-review-forum {
+    background: var(--primary);
 }
 
-.project-card__icon-completed {
-    background: var(--primary-surface);
+.project-card__indicator-detailing-requirement-design {
+    background-color: #4338CA;
 }
 
-.project-card__icon-on_hold {
-    background: var(--danger-surface);
+.project-card__indicator-development {
+    background-color: #7E22CE;
 }
 
-.project-card__icon-image {
-    color: var(--warning);
+.project-card__indicator-testing-control-board {
+    background-color: #9D174D;
 }
 
-.project-card__icon-image-on_progress {
-    color: var(--success);
+.project-card__indicator-testing {
+    background-color: #BE123C;
 }
 
-.project-card__icon-image-completed {
-    color: var(--primary);
+.project-card__indicator-security-test {
+    background-color: #B91C1C;
 }
 
-.project-card__icon-image-on_hold {
-    color: var(--danger);
+.project-card__indicator-infrastructure-preparation {
+    background-color: #C2410C;
+}
+
+.project-card__indicator-deployment-preparation {
+    background-color: #A16207;
+}
+
+.project-card__indicator-release-control-board {
+    background-color: #0F766E;
+}
+
+.project-card__indicator-deployment {
+    background-color: #047857;
+}
+
+.project-card__indicator-production-trial-run {
+    background-color: #166534;
+}
+
+.project-card__indicator-live-implementation {
+    background-color: #155E75;
+}
+
+.project-card__indicator-selesai {
+    background-color: #15803D;
 }
 
 .project-card__title {
     color: var(--text-primary);
-    font-size: 18px;
+    font-size: 16px;
     font-weight: bold;
 }
 
