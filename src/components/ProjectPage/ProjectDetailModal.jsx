@@ -4,10 +4,10 @@ import { FaXmark } from 'react-icons/fa6';
 import ProjectInformationComponent from './ProjectInformationComponent.jsx';
 import DocumentListComponent from './DocumentListComponent.jsx';
 import projectApi from '../../util/projectApi.js';
-import CommitteeList from './CommitteeList.jsx';
 import UpdateHistory from './UpdateHistory.jsx';
 import UpdateListTable from '../UpdatePage/UpdateListTable.jsx';
 import updateApi from '../../util/updateApi.js';
+import ProjectStagesTable from './ProjectStagesTable.jsx';
 
 function ProjectDetailModal({ project, onClose, onDownloadDocument }) {
   const [selectedProject, setSelectedProject] = useState({});
@@ -56,11 +56,11 @@ function ProjectDetailModal({ project, onClose, onDownloadDocument }) {
         </div>
         <div className="project-detail-modal__stages">
           <p className="project-detail-modal__label">Tahapan Project</p>
-          <CommitteeList stages={selectedProject.stages}/>
+          <ProjectStagesTable stageHistory={selectedProject.deliveryPhases}/>
         </div>
         <div className="project-detail-modal__history">
           <p className="project-detail-modal__label">Histori Perubahan Tahapan Komite</p>
-          <UpdateHistory history={selectedProject.stageHistory}/>
+          <UpdateHistory history={selectedProject.deliveryPhaseHistory}/>
         </div>
         <div className="project-detail-modal__documents">
           <p className="project-detail-modal__label">Dokumen Project</p>

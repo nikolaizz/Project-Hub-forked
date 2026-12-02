@@ -18,29 +18,23 @@
 
 .project-stages-table__header td:nth-child(1),
 .project-stages-table tbody td:nth-child(1) {
-    width: 15%;
+    width: 25%;
     text-align: center;
 }
 
 .project-stages-table__header td:nth-child(2),
 .project-stages-table tbody td:nth-child(2) {
-    width: 15%;
+    width: 18%;
 }
 
 .project-stages-table__header td:nth-child(3),
 .project-stages-table tbody td:nth-child(3) {
-    width: 15%;
+    width: 18%;
 }
 
 .project-stages-table__header td:nth-child(4),
 .project-stages-table tbody td:nth-child(4) {
-    width: 40%;
-}
-
-.project-stages-table__header td:nth-child(5),
-.project-stages-table tbody td:nth-child(5) {
-    width: 10%;
-    text-align: center;
+    width: 39%;
 }
 
 .project-stages-table__action {

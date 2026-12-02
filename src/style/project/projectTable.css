@@ -42,27 +42,27 @@
 
 .project-list-table__header td:nth-child(4),
 .project-list-table tbody td:nth-child(4) {
-    width: 12%;
+    width: 11%;
 }
 
 .project-list-table__header td:nth-child(5),
 .project-list-table tbody td:nth-child(5) {
-    width: 12%;
+    width: 11%;
 }
 
 .project-list-table__header td:nth-child(6),
 .project-list-table tbody td:nth-child(6) {
-    width: 10%;
+    width: 18%;
 }
 
 .project-list-table__header td:nth-child(7),
 .project-list-table tbody td:nth-child(7) {
-    width: 12%;
+    width: 10%;
 }
 
 .project-list-table__header td:nth-child(8),
 .project-list-table tbody td:nth-child(8) {
-    width: 14%;
+    width: 10%;
 }
 
 .project-list-table__header td:nth-child(9),
@@ -75,47 +75,68 @@
     font-weight: bold;
 }
 
+
 .project-list-table__status p {
     width: max-content;
-    padding-block: 4px;
-    padding-inline: 8px;
+    max-width: 100%;
+    padding: 4px 10px;
     border-radius: 16px;
-    font-weight: bold;
+    font-size: 13px;
+    font-weight: 600;
+    color: #FFFFFF;
+    border: none;
 }
 
-.project-list-table__status-draft p {
-    background: var(--surface);
-    color: var(--text-tertiary);
-    border: 1px solid var(--background);
+.project-list-table__status-architecture_review_forum p {
+    background-color: #1D4ED8;
 }
 
-.project-list-table__status-inisiasi p {
-    background: var(--background);
-    border: 1px solid var(--background);
+.project-list-table__status-detailing_requirement_design p {
+    background-color: #4338CA;
 }
 
-.project-list-table__status-on_progress p {
-    background: var(--success-surface);
-    color: var(--success);
-    border: 1px solid var(--success-surface);
+.project-list-table__status-development p {
+    background-color: #7E22CE;
 }
 
-.project-list-table__status-pending p {
-    background: var(--warning-surface);
-    color: var(--warning);
-    border: 1px solid var(--warning-surface);
+.project-list-table__status-testing_control_board p {
+    background-color: #9D174D;
+}
+
+.project-list-table__status-testing p {
+    background-color: #BE123C;
+}
+
+.project-list-table__status-security_test p {
+    background-color: #B91C1C;
+}
+
+.project-list-table__status-infrastructure_preparation p {
+    background-color: #C2410C;
+}
+
+.project-list-table__status-deployment_preparation p {
+    background-color: #A16207;
+}
+
+.project-list-table__status-release_control_board p {
+    background-color: #0F766E;
+}
+
+.project-list-table__status-deployment p {
+    background-color: #047857;
+}
+
+.project-list-table__status-production_trial_run p {
+    background-color: #166534;
+}
+
+.project-list-table__status-live_implementation p {
+    background-color: #155E75;
 }
 
 .project-list-table__status-selesai p {
-    background: var(--primary-surface);
-    color: var(--primary);
-    border: 1px solid var(--primary-surface);
-}
-
-.project-list-table__status-on_hold p {
-    background: var(--danger-surface);
-    color: var(--danger);
-    border: 1px solid var(--danger-surface);
+    background-color: #15803D;
 }
 
 .project-list-table__action {

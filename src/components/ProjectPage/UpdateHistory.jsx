@@ -12,7 +12,7 @@ function UpdateHistory({ history = [] }) {
             <td>Tanggal &amp; jam</td>
             <td>Tahapan</td>
             <td>Tanggal Rencana</td>
-            <td>Status</td>
+            <td>Tanggal Realisasi</td>
             <td>Catatan</td>
             <td>Updated by</td>
           </tr>
@@ -25,13 +25,17 @@ function UpdateHistory({ history = [] }) {
                 <td>
                   {date}, <strong>{time}</strong>
                 </td>
-                <td>{formatLabel(item.tahap)}</td>
+                <td>{formatLabel(item.phase)}</td>
                 <td>
                   {item.tanggalRencana
                     ? formatDate(item.tanggalRencana)
                     : '-'}
                 </td>
-                <td>{formatLabel(item.status)}</td>
+                <td>
+                  {item.tanggalRealisasi
+                    ? formatDate(item.tanggalRealisasi)
+                    : '-'}
+                </td>
                 <td>{item.catatan || '-'}</td>
                 <td>{item.modifiedBy?.nama || '-'}</td>
               </tr>

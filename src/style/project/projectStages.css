@@ -39,8 +39,7 @@
 }
 
 .project-stages__stages {
-    display: flex;
-    flex-direction: row;
-    gap: 16px;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
 }

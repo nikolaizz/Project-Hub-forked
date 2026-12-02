@@ -42,7 +42,7 @@ function asyncFilterProject({ page = 1, appliedFilter = {} }) {
         kategori: appliedFilter.category,
         unitId: appliedFilter.unitId,
         prioritas: appliedFilter.priority,
-        tahap: appliedFilter.step,
+        phase: appliedFilter.step,
         tahun: appliedFilter.year,
         pmId: appliedFilter.pmId,
         bpId: appliedFilter.bpId,

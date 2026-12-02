@@ -9,7 +9,7 @@ import documentApi from '../util/documentApi.js';
 import { useDispatch, useSelector } from 'react-redux';
 import { formatLabel, getIdByName } from '../util/util.js';
 import projectApi from '../util/projectApi.js';
-import {asyncGetProjects, receiveProjectActionCreator} from '../states/projects/action.js';
+import { asyncGetProjects } from '../states/projects/action.js';
 
 function ProjectPage() {
   const [isEdit, setIsEdit] = useState(false);
@@ -56,11 +56,11 @@ function ProjectPage() {
     targetGoLive: targetGoLive,
     prioritas: priority.toUpperCase(),
     status: status.toUpperCase().replace(/\s+/g, '_'),
-    stages: stagesHistory.map((item) => ({
-      tahap: item.stage.trim().replace(/\s+/g, '_').toUpperCase(),
-      ...(item.date && { tanggalRencana: item.date }),
-      status: item.status.trim().replace(/\s+/g, '_').toUpperCase(),
-      catatan: item.notes || null
+    deliveryPhases: stagesHistory.map((item) => ({
+      phase: item.phase,
+      tanggalRencana: item.tanggalRencana || null,
+      tanggalRealisasi: item.tanggalRealisasi || null,
+      catatan: item.catatan || null
     })),
     newDocuments: supportingDocuments.filter(
       (document) => document instanceof File
@@ -110,12 +110,12 @@ function ProjectPage() {
     setProjectDate(project.tanggalProject?.split('T')[0]);
     setTargetDate(project.targetGoLive?.split('T')[0]);
     setStagesHistory(
-      (project.stages || []).map((item) => ({
+      (project.deliveryPhases || []).map((item) => ({
         id: item.id,
-        stage: formatLabel(item.tahap),
-        date: item.tanggalRencana?.split('T')[0] || '',
-        status: formatLabel(item.status),
-        notes: item.catatan || ''
+        phase: item.phase,
+        tanggalRencana: item.tanggalRencana?.split('T')[0] || '',
+        tanggalRealisasi: item.tanggalRealisasi?.split('T')[0] || '',
+        catatan: item.catatan || ''
       }))
     );
     setSupportingDocuments(project.documents);
@@ -162,7 +162,7 @@ function ProjectPage() {
   const onSubmitEdit = async (editedProject) => {
     try {
       await projectApi.editProject(editedProject);
-      await projectApi.editStages(editedProject.id, editedProject.stages);
+      await projectApi.editDeliveryPhases(editedProject.id, editedProject.deliveryPhases);
       if (editedProject.newDocuments.length > 0) {
         await projectApi.addDocument(editedProject.id, editedProject.newDocuments);
       }
@@ -312,8 +312,6 @@ function ProjectPage() {
         <ProjectInfoComponent
           pageIndex={pageIndex}
           type={projectType}
-          projects={projects}
-          projectId={id}
           onBackPressed={onBackPressed}
           projectInfo={projectInfo}
           onPreviousPage={prevPage}

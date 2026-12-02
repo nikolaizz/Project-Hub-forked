@@ -14,6 +14,7 @@
 @import '../project/projectDeleteModal.css';
 @import '../project/commiteeList.css';
 @import '../project/updateHistory.css';
+@import '../project/projectStagesInput.css';
 
 .project-page {
     display: flex;

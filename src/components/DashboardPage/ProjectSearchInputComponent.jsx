@@ -30,11 +30,10 @@ function ProjectSearchInputComponent({ filterInfo, enums, pms, bps, units }) {
         placeholder="Tahapan Project"
         value={filterInfo.steps}
         onValueChange={filterInfo.setSteps}
-        options={[
-          { id: 'Pra Komite', value: 'Pra Komite' },
-          { id: 'Komite TI B', value: 'Komite TI B' },
-          { id: 'Komite TI A', value: 'Komite TI A' }
-        ]}/>
+        options={(enums?.deliveryPhases || []).map((item) => ({
+          id: item,
+          value: formatLabel(item)
+        }))}/>
       <SearchableSelectComponent
         id="pm"
         label="Project Manager"

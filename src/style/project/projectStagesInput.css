@@ -1,0 +1,20 @@
+.steps-input-component {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--text-primary);
+    background: var(--background);
+    padding: 12px ;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+}
+
+.steps-input-component h3 {
+    font-size: 16px;
+}
+
+.steps-input__input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}

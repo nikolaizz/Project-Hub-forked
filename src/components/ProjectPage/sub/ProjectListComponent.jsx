@@ -14,11 +14,18 @@ function ProjectListComponent({ projects, pagination, onPageChange, nextPage, on
 
   const filters = [
     { label: 'Semua' },
-    { label: 'Draft', status: 'DRAFT' },
-    { label: 'Inisiasi', status: 'INISIASI' },
-    { label: 'On Progress', status: 'ON_PROGRESS' },
-    { label: 'Pending', status: 'PENDING' },
-    { label: 'On Hold', status: 'ON_HOLD' },
+    { label: 'ARF', status: 'ARCHITECTURE_REVIEW_FORUM' },
+    { label: 'Detailing Requirement', status: 'DETAILING_REQUIREMENT_DESIGN' },
+    { label: 'Development', status: 'DEVELOPMENT' },
+    { label: 'TCB', status: 'TESTING_CONTROL_BOARD' },
+    { label: 'Testing', status: 'TESTING' },
+    { label: 'Security Test', status: 'SECURITY_TEST' },
+    { label: 'Infrastructure Prep', status: 'INFRASTRUCTURE_PREPARATION' },
+    { label: 'Deployment Prep', status: 'DEPLOYMENT_PREPARATION' },
+    { label: 'RCB', status: 'RELEASE_CONTROL_BOARD' },
+    { label: 'Deployment', status: 'DEPLOYMENT' },
+    { label: 'PTR', status: 'PRODUCTION_TRIAL_RUN' },
+    { label: 'Live Implementation', status: 'LIVE_IMPLEMENTATION' },
     { label: 'Selesai', status: 'SELESAI' }
   ];
 

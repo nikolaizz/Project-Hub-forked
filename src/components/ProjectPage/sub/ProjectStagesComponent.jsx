@@ -1,67 +1,61 @@
+
 import React, { useRef, useState } from 'react';
-import PropTypes from 'prop-types';
-import api from '../../../util/api.js';
 import ProjectInputHeaderComponent from '../ProjectInputHeaderComponent.jsx';
 import PageIndicatorComponent from '../PageIndicatorComponent.jsx';
-import StagesInputComponent from '../StagesInputComponent.jsx';
 import DocumentListComponent from '../DocumentListComponent.jsx';
 import { LuCloudUpload } from 'react-icons/lu';
 import PageFooterComponent from '../PageFooterComponent.jsx';
-import ProjectStagesTable from '../ProjectStagesTable.jsx';
-import useInput from '../../../hooks/useInput.js';
-import documentApi from "../../../util/documentApi.js";
+import documentApi from '../../../util/documentApi.js';
+import StepsInputComponent from '../StepsInputComponent.jsx';
+
+const SDLC_STAGES = [
+  { phase: 'ARCHITECTURE_REVIEW_FORUM', label: 'Architecture Review Forum' },
+  { phase: 'DETAILING_REQUIREMENT_DESIGN', label: 'Detailing Requirement Design' },
+  { phase: 'DEVELOPMENT', label: 'Development' },
+  { phase: 'TESTING_CONTROL_BOARD', label: 'Testing Control Board' },
+  { phase: 'TESTING', label: 'Testing' },
+  { phase: 'SECURITY_TEST', label: 'Security Test' },
+  { phase: 'INFRASTRUCTURE_PREPARATION', label: 'Infrastructure Preparation' },
+  { phase: 'DEPLOYMENT_PREPARATION', label: 'Deployment Preparation' },
+  { phase: 'RELEASE_CONTROL_BOARD', label: 'Release Control Board' },
+  { phase: 'DEPLOYMENT', label: 'Deployment' },
+  { phase: 'PRODUCTION_TRIAL_RUN', label: 'Production Trial Run' },
+  { phase: 'LIVE_IMPLEMENTATION', label: 'Live Implementation' },
+];
 
 function ProjectStagesComponent({ onBackPressed, pageIndex, stagesHistory, setStagesHistory, supportingDocuments, setSupportingDocuments, onDownloadDocument, onPreviousPage, onNextPage }) {
   const fileInputRef = useRef(null);
-  const [editingStageIndex, setEditingStageIndex] = useState(null);
   const [deletingObjectKeys, setDeletingObjectKeys] = useState([]);
-  const [stage, setStage] = useState('');
-  const [date, onDateChange, setDate] = useInput('');
-  const [status, setStatus] = useState('');
-  const [notes, onNoteChange, setNotes] = useInput('');
+
+  const handleStageChange = (phase, field, value) => {
+    setStagesHistory((prev) => {
+      const existingStage = prev.find(
+        (item) => item.phase === phase
+      );
+
+      if (existingStage) {
+        return prev.map((item) =>
+          item.phase === phase
+            ? { ...item, [field]: value }
+            : item
+        );
+      }
+
+      return [
+        ...prev,
+        {
+          phase,
+          tanggalRencana: null,
+          tanggalRealisasi: null,
+          catatan: null,
+          [field]: value
+        }
+      ];
+    });
+  };
 
   const handleUploadClick = () => {
     fileInputRef.current.click();
-  };
-
-  const handleAddStages = () => {
-    const updatedStage = {
-      ...(editingStageIndex !== null
-        ? stagesHistory[editingStageIndex]
-        : {}),
-      stage,
-      date,
-      status,
-      notes
-    };
-
-    if (editingStageIndex !== null) {
-      setStagesHistory((prev) =>
-        prev.map((item, index) =>
-          index === editingStageIndex ? updatedStage : item
-        )
-      );
-    }
-    else {
-      setStagesHistory((prev) => [...prev, updatedStage]);
-    }
-
-    setStage('');
-    setDate('');
-    setStatus('');
-    setNotes('');
-    setEditingStageIndex(null);
-  };
-
-  const handleEditStage = (index) => {
-    const selectedStage = stagesHistory[index];
-
-    setStage(selectedStage.stage);
-    setDate(selectedStage.date || '');
-    setStatus(selectedStage.status);
-    setNotes(selectedStage.notes || '');
-
-    setEditingStageIndex(index);
   };
 
   const handleFileChange = (event) => {
@@ -100,57 +94,52 @@ function ProjectStagesComponent({ onBackPressed, pageIndex, stagesHistory, setSt
       setSupportingDocuments((prev) =>
         prev.filter((item) => item.id !== document.id)
       );
-    }
-    catch (error) {
+    } catch (error) {
       console.error(error);
       alert(`Gagal menghapus: ${error.message}`);
-    }
-    finally {
+    } finally {
       setDeletingObjectKeys((prev) =>
         prev.filter((id) => id !== document.id)
       );
     }
   };
 
-  const handleDeleteStage = (index) => {
-    setStagesHistory((prev) =>
-      prev.filter((_, i) => i !== index)
-    );
-
-    if (editingStageIndex === index) {
-      setEditingStageIndex(null);
-      setStage('');
-      setDate('');
-      setStatus('');
-      setNotes('');
-    }
-  };
-
   return (
-    <div className="project-input-layout__first">
-      <ProjectInputHeaderComponent onBackPressed={onBackPressed} />
+    <div className="project-input-layout__second">
+      <ProjectInputHeaderComponent
+        onBackPressed={onBackPressed}
+      />
       <div className="project-stages__main">
         <PageIndicatorComponent currentPage={pageIndex} />
         <div className="project-stages__input-layout">
           <div className="project-stages__input-section">
             <div className="project-stages__input-stages">
-              <p>Informasi Tahapan</p>
-              <StagesInputComponent
-                stage={stage}
-                onStageChange={setStage}
-                date={date}
-                onDateChange={onDateChange}
-                status={status}
-                onStatusChange={setStatus}
-                notes={notes}
-                onNoteChange={onNoteChange}
-                onAddStage={handleAddStages}/>
-              <ProjectStagesTable
-                stageHistory={stagesHistory}
-                isDeletable={true}
-                onDeleteStage={handleDeleteStage}
-                onEditStage={handleEditStage}
-              />
+              <p>Informasi Tahapan Rencana</p>
+              <div className="project-stages__stages">
+                {SDLC_STAGES.map(({ phase, label }) => {
+                  const stageData = stagesHistory.find(
+                    (item) => item.phase === phase
+                  );
+                  return (
+                    <StepsInputComponent
+                      key={phase}
+                      steps={label}
+                      planDate={stageData?.tanggalRencana || ''}
+                      onPlanDateChange={(value) =>
+                        handleStageChange(phase, 'tanggalRencana', value)
+                      }
+                      realDate={stageData?.tanggalRealisasi || ''}
+                      onRealDateChange={(value) =>
+                        handleStageChange(phase, 'tanggalRealisasi', value)
+                      }
+                      note={stageData?.catatan || ''}
+                      onNoteChange={(value) =>
+                        handleStageChange(phase, 'catatan', value)
+                      }
+                    />
+                  );
+                })}
+              </div>
             </div>
             <div className="project-stages__input-documents">
               <p>Upload Dokumen Pendukung (Opsional)</p>
@@ -160,7 +149,8 @@ function ProjectStagesComponent({ onBackPressed, pageIndex, stagesHistory, setSt
                   isDelete={true}
                   onDownload={onDownloadDocument}
                   onDeleteDocuments={handleDeleteDocument}
-                  deletingObjectKeys={deletingObjectKeys}/>
+                  deletingObjectKeys={deletingObjectKeys}
+                />
               </div>
               <div>
                 <input
@@ -177,15 +167,14 @@ function ProjectStagesComponent({ onBackPressed, pageIndex, stagesHistory, setSt
                   role="button"
                   tabIndex={0}
                 >
-                  <>
-                    <div className="project-stages__upload-icon">
-                      <LuCloudUpload />
-                    </div>
-                    <div className="project-stages__upload-info">
-                      <p>Klik untuk upload</p>
-                      <p>Format: PDF, DOC, XLSX</p>
-                    </div>
-                  </>
+                  <div className="project-stages__upload-icon">
+                    <LuCloudUpload />
+                  </div>
+
+                  <div className="project-stages__upload-info">
+                    <p>Klik untuk upload</p>
+                    <p>Format: PDF, DOC, XLSX</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -194,17 +183,11 @@ function ProjectStagesComponent({ onBackPressed, pageIndex, stagesHistory, setSt
         <PageFooterComponent
           listInputs={stagesHistory}
           onPreviousPage={onPreviousPage}
-          onNextPage={onNextPage} />
+          onNextPage={onNextPage}
+        />
       </div>
     </div>
   );
 }
-
-ProjectStagesComponent.propTypes = {
-  onBackPressed: PropTypes.func.isRequired,
-  pageIndex: PropTypes.number.isRequired,
-  onPreviousPage: PropTypes.func.isRequired,
-  onNextPage: PropTypes.func.isRequired,
-};
 
 export default ProjectStagesComponent;

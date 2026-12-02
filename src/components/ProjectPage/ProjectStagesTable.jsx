@@ -1,41 +1,34 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { FaTrash, FaEdit } from 'react-icons/fa';
-import { formatDate, formatLabel, formatStatus } from '../../util/util.js';
+import { formatDate, formatLabel } from '../../util/util.js';
 
-function ProjectStagesTable({ stageHistory, onEditStage }) {
+function ProjectStagesTable({ stageHistory }) {
   return (
     <div className="project-stages">
-      <table className={'project-stages-table'}>
+      <table className="project-stages-table">
         <thead className="project-stages-table__header">
           <tr>
             <td>Tahapan</td>
-            <td>Tanggal</td>
-            <td>Status</td>
+            <td>Tanggal Rencana</td>
+            <td>Tanggal Realisasi</td>
             <td>Catatan</td>
-            <td>Aksi</td>
           </tr>
         </thead>
         <tbody className="project-stages-table__body">
-          {stageHistory.map((stage, index) => (
-            <tr key={`  ${stage.stage}-${stage.date}-${index}`}>
-              <td>{formatLabel(stage.stage)}</td>
-              <td>{stage.date ? formatDate(stage.date) : '-'}</td>
-              <td className={`project-stages-table__status project-stages-table__status-${stage.status.toLowerCase()}`}>
-                <p>{formatStatus(stage.status)}</p>
+          {(stageHistory || []).map((stage, index) => (
+            <tr key={`${stage.phase}-${index}`}>
+              <td>{formatLabel(stage.phase)}</td>
+              <td>
+                {stage.tanggalRencana
+                  ? formatDate(stage.tanggalRencana)
+                  : '-'}
               </td>
-              <td>{stage.notes}</td>
-              <td className="project-stages-table__action">
-                <div className="project-stages-table__action-buttons">
-                  <button
-                    type="button"
-                    aria-label={`Edit tahapan ${stage.stage}`}
-                    onClick={() => onEditStage(index)}
-                  >
-                    <FaEdit />
-                  </button>
-                </div>
+              <td>
+                {stage.tanggalRealisasi
+                  ? formatDate(stage.tanggalRealisasi)
+                  : '-'}
               </td>
+              <td>{stage.catatan || '-'}</td>
             </tr>
           ))}
         </tbody>
@@ -46,8 +39,6 @@ function ProjectStagesTable({ stageHistory, onEditStage }) {
 
 ProjectStagesTable.propTypes = {
   stageHistory: PropTypes.array.isRequired,
-  isDeletable: PropTypes.bool,
-  onDeleteStage: PropTypes.func,
   onEditStage: PropTypes.func
 };
 

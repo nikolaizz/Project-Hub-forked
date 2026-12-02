@@ -13,7 +13,7 @@ import { asyncGetPms } from '../../../states/pms/action.js';
 import { asyncGetBps } from '../../../states/bps/action.js';
 import { asyncGetUnits } from '../../../states/unit/action.js';
 
-function ProjectInfoComponent({ pageIndex, type, projects, projectId, onBackPressed, projectInfo, onPreviousPage, onNextPage, isEdit })
+function ProjectInfoComponent({ pageIndex, type, onBackPressed, projectInfo, onPreviousPage, onNextPage, isEdit })
 {
   const pms = useSelector((states) => states.pms);
   const bps = useSelector((states) => states.bps);
@@ -44,26 +44,7 @@ function ProjectInfoComponent({ pageIndex, type, projects, projectId, onBackPres
     dispatch(asyncGetEnums());
   }, [dispatch]);
 
-  const isCodeDuplicate = type !== 'New' && !isEdit && projects.some((project) =>
-    String(project.code ?? '').trim().toLowerCase() === String(code ?? '').trim().toLowerCase()
-  );
-
-  const isNameDuplicate = projects.some((project) => {
-    const sameName =
-        String(project.nama).trim().toLowerCase() ===
-        String(name ?? '').trim().toLowerCase();
-
-    const isDifferentProject =
-        String(project.id) !== String(projectId);
-
-    const isNameNotEmpty =
-        String(name ?? '').trim() !== '';
-
-    return sameName && isNameNotEmpty && (!isEdit || isDifferentProject);
-  });
-
   const inputListFirst = [
-    isNameDuplicate ? '' : name,
     description,
     category,
     status,
@@ -91,11 +72,6 @@ function ProjectInfoComponent({ pageIndex, type, projects, projectId, onBackPres
                     value={code}
                     disabled={type === 'New'}
                     onChange={onCodeChange}/>
-                  {isCodeDuplicate && (
-                    <p className="input-error">
-                        Kode project sudah digunakan.
-                    </p>
-                  )}
                 </div>
                 <div>
                   <GeneralInputComponent
@@ -105,11 +81,6 @@ function ProjectInfoComponent({ pageIndex, type, projects, projectId, onBackPres
                     placeholder="Nama Project"
                     value={name}
                     onChange={onNameChange}/>
-                  {isNameDuplicate && (
-                    <p className="input-error">
-                        Nama project sudah digunakan.
-                    </p>
-                  )}
                 </div>
                 <div className="project-info__input-wide">
                   <GeneralInputComponent

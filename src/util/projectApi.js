@@ -27,7 +27,7 @@ const projectApi = (() => {
     kategori = '',
     unitId = '',
     prioritas = '',
-    tahap = '',
+    phase = '',
     tahun = '',
     pmId = '',
     bpId = '',
@@ -41,7 +41,7 @@ const projectApi = (() => {
     if (kategori) params.append('kategori', kategori);
     if (unitId) params.append('unitId', unitId);
     if (prioritas) params.append('prioritas', prioritas);
-    if (tahap) params.append('tahap', tahap);
+    if (phase) params.append('phase', phase);
     if (tahun) params.append('tahun', tahun);
     if (pmId) params.append('pmId', pmId);
     if (bpId) params.append('bpId', bpId);
@@ -98,7 +98,7 @@ const projectApi = (() => {
         targetGoLive: newProject.targetGoLive,
         prioritas: newProject.prioritas,
         status: newProject.status,
-        stages: newProject.stages
+        deliveryPhases: newProject.deliveryPhases
       })
     });
     const responseJson = await response.json();
@@ -175,19 +175,20 @@ const projectApi = (() => {
     return data;
   }
 
-  async function editStages(projectId, stages) {
+  async function editDeliveryPhases(projectId, deliveryPhases) {
     const response = await _fetchWithAuth(
-      `${BASE_URL}/projects/${projectId}/stages`,
+      `${BASE_URL}/projects/${projectId}/delivery-phases`,
       {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          stages: stages
+          deliveryPhases
         })
       }
     );
+
     const responseJson = await response.json();
 
     const { success, message, data } = responseJson;
@@ -221,7 +222,7 @@ const projectApi = (() => {
     addProject,
     addDocument,
     editProject,
-    editStages,
+    editDeliveryPhases,
     deleteProject
   };
 })();
