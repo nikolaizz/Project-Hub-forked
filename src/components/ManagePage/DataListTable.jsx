@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import RoleDataTable from './RoleDataTable.jsx';
 import UnitDataTable from './UnitDataTable.jsx';
 import UserDataTable from './UserDataTable.jsx';

@@ -1,5 +1,6 @@
 
 import React from 'react';
+import PropTypes from 'prop-types';
 import { FaArrowLeft, FaArrowRight } from 'react-icons/fa';
 import DropdownInputComponent from '../../input/DropdownInputComponent.jsx';
 import GeneralInputComponent from '../../input/GeneralInputComponent.jsx';
@@ -57,5 +58,16 @@ function RoleInputComponent({ isEdit, onBackPressed, type, onTypeChange, name, o
     </div>
   );
 }
+
+RoleInputComponent.propTypes = {
+  isEdit: PropTypes.bool.isRequired,
+  onBackPressed: PropTypes.func.isRequired,
+  type: PropTypes.string.isRequired,
+  onTypeChange: PropTypes.func.isRequired,
+  name: PropTypes.string.isRequired,
+  onNameChange: PropTypes.func.isRequired,
+  onAddRole: PropTypes.func.isRequired,
+  onEditRole: PropTypes.func.isRequired
+};
 
 export default RoleInputComponent;

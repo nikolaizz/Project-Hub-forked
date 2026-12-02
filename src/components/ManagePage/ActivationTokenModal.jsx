@@ -1,5 +1,5 @@
-
 import React from 'react';
+import PropTypes from 'prop-types';
 import { FaCopy } from 'react-icons/fa';
 
 function ActivationTokenModal({ token, isOpen, onClose }) {
@@ -39,5 +39,11 @@ function ActivationTokenModal({ token, isOpen, onClose }) {
     </div>
   );
 }
+
+ActivationTokenModal.propTypes = {
+  token: PropTypes.string.isRequired,
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired
+};
 
 export default ActivationTokenModal;

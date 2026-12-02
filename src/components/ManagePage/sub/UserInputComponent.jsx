@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import { FaArrowLeft, FaArrowRight } from 'react-icons/fa';
 import GeneralInputComponent from '../../input/GeneralInputComponent.jsx';
 import DropdownInputComponent from '../../input/DropdownInputComponent.jsx';
@@ -95,6 +96,16 @@ function UserInputComponent({ onBackPressed, name, onNameChange, email, onEmailC
       </div>
     </div>
   );
+}
+
+UserInputComponent.propTypes = {
+    onBackPressed: PropTypes.func.isRequired,
+    name: PropTypes.string.isRequired,
+    onNameChange: PropTypes.func.isRequired,
+    email: PropTypes.string.isRequired,
+    onEmailChange: PropTypes.func.isRequired,
+    role: PropTypes.string.isRequired,
+    onRoleChange: PropTypes.func.isRequired,
 }
 
 export default UserInputComponent;

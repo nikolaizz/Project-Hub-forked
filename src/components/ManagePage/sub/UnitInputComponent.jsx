@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import { FaArrowLeft, FaArrowRight } from 'react-icons/fa';
 import GeneralInputComponent from '../../input/GeneralInputComponent.jsx';
 
@@ -42,5 +43,14 @@ function UnitInputComponent({ isEdit, onBackPressed, name, onNameChange, onAddUn
     </div>
   );
 }
+
+UnitInputComponent.propTypes = {
+  isEdit: PropTypes.bool.isRequired,
+  onBackPressed: PropTypes.func.isRequired,
+  name: PropTypes.string.isRequired,
+  onNameChange: PropTypes.func.isRequired,
+  onAddUnit: PropTypes.func.isRequired,
+  onEditUnit: PropTypes.func.isRequired
+};
 
 export default UnitInputComponent;
